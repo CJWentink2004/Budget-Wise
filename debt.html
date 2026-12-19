@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>
+      BudgetWise — Your money, in focus
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-page="debt">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="BudgetWise home">
+          <span class="brand-mark">
+            B
+          </span>
+          <span>
+            budget
+            <span class="brand-light">
+              wise
+            </span>
+          </span>
+        </a>
+        <div class="side-label">
+          WORKSPACE
+        </div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <a class="nav-link active" data-page-link="overview" href="index.html">
+            <span class="nav-icon">
+              ⌂
+            </span>
+            Overview
+          </a>
+          <a class="nav-link" data-page-link="budget" href="budget.html">
+            <span class="nav-icon">
+              ▤
+            </span>
+            Budget
+          </a>
+          <a class="nav-link" data-page-link="transactions" href="transactions.html">
+            <span class="nav-icon">
+              ↔
+            </span>
+            Transactions
+          </a>
+          <a class="nav-link" data-page-link="debt" href="debt.html">
+            <span class="nav-icon">
+              ◉
+            </span>
+            Debt tracker
+          </a>
+          <a class="nav-link" data-page-link="savings" href="savings.html">
+            <span class="nav-icon">
+              ◎
+            </span>
+            Savings goals
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="student-card">
+            <div class="student-icon">
+              ✳
+            </div>
+            <strong>
+              Small steps add up.
+            </strong>
+            <p>
+              Your money journey is yours. Keep building good habits.
+            </p>
+            <span class="student-spark">
+              ✦
+            </span>
+          </div>
+          <div class="profile">
+            <div class="avatar" id="profile-avatar">
+              J
+            </div>
+            <div>
+              <strong id="profile-name">
+                Jordan
+              </strong>
+              <small id="profile-situation">
+                Student
+              </small>
+            </div>
+            <button class="more-button" id="edit-profile" aria-label="Edit profile" title="Edit profile">
+              ✎
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="breadcrumb">
+            My finances
+            <span>
+              /
+            </span>
+            <strong>
+                <span id="page-breadcrumb">Overview</span>
+            </strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="today" id="today-label">
+            </span>
+            <button class="icon-button" aria-label="Notifications">
+              ♧
+              <i>
+              </i>
+            </button>
+            <button class="mobile-menu" aria-label="Open navigation">
+              ☰
+            </button>
+          </div>
+        </header>
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot">
+                </span>
+                YOUR FINANCIAL SNAPSHOT
+              </div>
+              <h1>
+                Welcome back, <span id="welcome-name">Jordan</span>!
+                <span class="wave">
+                  ✳
+                </span>
+              </h1>
+              <p class="subhead">
+                A clear view of your money makes room for what matters.
+              </p>
+            </div>
+            <button class="button button-primary" id="add-transaction">
+              <span>
+                ＋
+              </span>
+              Add transaction
+            </button>
+          </section>
+          <section class="summary-grid" aria-label="Monthly summary">
+            <article class="summary-card income-card">
+              <div class="card-top">
+                <span class="summary-label">
+                  Monthly income
+                </span>
+                <span class="metric-icon income-icon">
+                  ↙
+                </span>
+              </div>
+              <div class="metric" id="monthly-income">
+                $0.00
+              </div>
+              <div class="metric-foot">
+                <span class="trend-pill positive">
+                  ↗
+                </span>
+                <span id="income-note">
+                  Across all income sources
+                </span>
+              </div>
+            </article>
+            <article class="summary-card expense-card">
+              <div class="card-top">
+                <span class="summary-label">
+                  Monthly expenses
+                </span>
+                <span class="metric-icon expense-icon">
+                  ↗
+                </span>
+              </div>
+              <div class="metric" id="monthly-expenses">
+                $0.00
+              </div>
+              <div class="metric-foot">
+                <span class="metric-muted" id="expense-note">
+                  Your spending this month
+                </span>
+              </div>
+            </article>
+            <article class="summary-card balance-card">
+              <div class="card-top">
+                <span class="summary-label">
+                  Available to save
+                </span>
+                <span class="metric-icon balance-icon">
+                  ✳
+                </span>
+              </div>
+              <div class="metric" id="monthly-balance">
+                $0.00
+              </div>
+              <div class="metric-foot">
+                <span class="metric-muted" id="balance-note">
+                  Income after expenses
+                </span>
+              </div>
+            </article>
+            <article class="summary-card savings-card">
+              <div class="card-top">
+                <span class="summary-label">
+                  Total savings
+                </span>
+                <span class="metric-icon savings-icon">
+                  ◎
+                </span>
+              </div>
+              <div class="metric" id="total-savings">
+                $0.00
+              </div>
+              <div class="metric-foot">
+                <span class="metric-muted" id="savings-note">
+                  No savings goals added yet.
+                </span>
+              </div>
+            </article>
+            <article class="summary-card debt-summary-card">
+              <div class="card-top">
+                <span class="summary-label">Total debt</span>
+                <span class="metric-icon debt-icon">−</span>
+              </div>
+              <div class="metric" id="total-debt">$0.00</div>
+              <div class="metric-foot">
+                <span class="metric-muted" id="debt-summary-note">No debts added yet.</span>
+              </div>
+            </article>
+          </section>
+          <section class="overview-grid">
+            <article class="panel cashflow-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>
+                    Cash flow
+                  </h2>
+                  <p>
+                    Your income and spending at a glance
+                  </p>
+                </div>
+                <select class="select-control" id="chart-period" aria-label="Chart period">
+                  <option value="6">
+                    Last 6 months
+                  </option>
+                  <option value="3">
+                    Last 3 months
+                  </option>
+                  <option value="12">
+                    Last 12 months
+                  </option>
+                </select>
+              </div>
+              <div class="legend">
+                <span>
+                  <i class="legend-income">
+                  </i>
+                  Income
+                </span>
+                <span>
+                  <i class="legend-expense">
+                  </i>
+                  Expenses
+                </span>
+              </div>
+              <div class="cashflow-chart" id="cashflow-chart" aria-label="Income compared with expenses">
+                <canvas id="cashflow-canvas">
+                </canvas>
+                <div class="chart-unavailable" id="cashflow-fallback" hidden>
+                  Charts need an internet connection to load. Your saved information is still available.
+                </div>
+              </div>
+              <div class="chart-axis">
+                <span>
+                  Income and expenses by month
+                </span>
+                <span>
+                  USD
+                </span>
+              </div>
+            </article>
+            <article class="panel spending-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>
+                    Spending breakdown
+                  </h2>
+                  <p>
+                    Where your money goes
+                  </p>
+                </div>
+                <button class="dots-button" aria-label="Spending options">
+                  ···
+                </button>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut">
+                  <canvas id="spending-canvas" aria-label="Spending by category">
+                  </canvas>
+                </div>
+                <div class="donut-center">
+                  <strong id="donut-total">
+                    $0.00
+                  </strong>
+                  <span>
+                    Total spent
+                  </span>
+                </div>
+              </div>
+              <div class="category-legend" id="category-legend">
+              </div>
+            </article>
+          </section>
+          <section class="lower-grid">
+            <article class="panel transactions-panel" id="transactions">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="transactions-title">
+                    Recent transactions
+                  </h2>
+                  <p>
+                    Your latest money moves
+                  </p>
+                </div>
+                <div class="transaction-heading-actions">
+                <button class="button button-small button-secondary" id="transactions-add" type="button">
+                  Add transaction
+                </button>
+                <button class="text-button" id="view-transactions">
+                  View all
+                  <span>
+                    →
+                  </span>
+                </button>
+                </div>
+              </div>
+              <div class="transaction-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        DESCRIPTION
+                      </th>
+                      <th>
+                        CATEGORY
+                      </th>
+                      <th>
+                        DATE
+                      </th>
+                      <th>
+                        AMOUNT
+                      </th>
+                      <th>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="transaction-list">
+                  </tbody>
+                </table>
+                <div class="empty-state" id="transaction-empty" hidden>
+                  <span>
+                    ↔
+                  </span>
+                  <strong>No transactions to display.</strong>
+                  <p>
+                    <span>No income sources added yet.</span>
+                    <span>No expenses added yet.</span>
+                    Add a transaction to get started.
+                  </p>
+                  <button class="button button-secondary" id="empty-add">
+                    Add your first transaction
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="panel budget-panel" id="budget">
+              <div class="panel-heading">
+                <div>
+                  <h2>
+                    Monthly budget
+                  </h2>
+                  <p>
+                    A little plan goes a long way
+                  </p>
+                </div>
+                <span class="status-dot" id="budget-status-dot">
+                </span>
+              </div>
+              <div class="budget-total">
+                <strong id="budget-used">
+                  $0.00
+                </strong>
+                <span>
+                  of
+                  <b id="budget-income">
+                    $0.00
+                  </b>
+                  income spent
+                </span>
+              </div>
+              <div class="progress-track">
+                <span id="budget-progress">
+                </span>
+              </div>
+              <div class="budget-foot">
+                <span id="budget-status">
+                  Add income to get started
+                </span>
+                <strong id="budget-percent">
+                  0%
+                </strong>
+              </div>
+              <div class="budget-divider">
+              </div>
+              <div class="budget-breakdown">
+                <div>
+                  <span class="mini-dot spent-dot">
+                  </span>
+                  <span>
+                    Spent
+                  </span>
+                  <strong id="budget-spent-small">
+                    $0.00
+                  </strong>
+                </div>
+                <div>
+                  <span class="mini-dot left-dot">
+                  </span>
+                  <span>
+                    Left to spend
+                  </span>
+                  <strong id="budget-left">
+                    $0.00
+                  </strong>
+                </div>
+              </div>
+              <a class="panel-link" href="transactions.html">
+                Manage expenses
+                <span>
+                  →
+                </span>
+              </a>
+            </article>
+          </section>
+          <section class="planning-grid">
+            <article class="panel debt-panel" id="debt">
+              <div class="panel-heading">
+                <div>
+                  <h2>
+                    Debt tracker
+                  </h2>
+                  <p>
+                    Keep your payoff plan in sight
+                  </p>
+                </div>
+                <button class="button button-small button-secondary" id="add-debt">
+                  ＋ Add debt
+                </button>
+              </div>
+              <div class="debt-summary">
+                <div>
+                  <span>
+                    Total outstanding
+                  </span>
+                  <strong id="debt-total">
+                    $0.00
+                  </strong>
+                </div>
+                <span class="debt-badge" id="debt-count">
+                  0 debts
+                </span>
+              </div>
+              <div class="debt-list" id="debt-list">
+              </div>
+              <div class="payoff-tip" id="payoff-tip">
+                <span class="tip-icon">
+                  ✦
+                </span>
+                <div>
+                  <strong>
+                    Pick your payoff strategy
+                  </strong>
+                  <p>
+                    Add debts to see snowball and avalanche guidance.
+                  </p>
+                </div>
+              </div>
+              <div class="strategy-row">
+                <button class="strategy-button" data-strategy="snowball">
+                  <span class="strategy-icon snowball-icon">
+                    ◉
+                  </span>
+                  <span>
+                    <strong>
+                      Snowball
+                    </strong>
+                    <small>
+                      Smallest balance first
+                    </small>
+                  </span>
+                  <span class="strategy-arrow">
+                    →
+                  </span>
+                </button>
+                <button class="strategy-button" data-strategy="avalanche">
+                  <span class="strategy-icon avalanche-icon">
+                    ↗
+                  </span>
+                  <span>
+                    <strong>
+                      Avalanche
+                    </strong>
+                    <small>
+                      Highest interest first
+                    </small>
+                  </span>
+                  <span class="strategy-arrow">
+                    →
+                  </span>
+                </button>
+              </div>
+            </article>
+            <article class="panel goals-panel" id="savings">
+              <div class="panel-heading">
+                <div>
+                  <h2>
+                    Savings goals
+                  </h2>
+                  <p>
+                    Give your next milestone a name
+                  </p>
+                </div>
+                <button class="button button-small button-secondary" id="add-goal">
+                  ＋ New goal
+                </button>
+              </div>
+              <div class="goals-list" id="goals-list">
+              </div>
+              <div class="empty-inline" id="goals-empty" hidden>
+                <span>
+                  ◎
+                </span>
+                <strong>You haven't created a savings goal yet.</strong>
+                <p>
+                  Create a savings goal and watch your progress grow.
+                </p>
+                <button class="button button-secondary" id="empty-goal">
+                  Create a goal
+                </button>
+              </div>
+            </article>
+          </section>
+          <section class="loan-management panel" id="loan-management">
+            <div class="panel-heading"><div><span class="dialog-kicker">BUDGET PLAN</span><h2>Loans &amp; Debt</h2><p>Track balances, scheduled payments, and payoff estimates in one place.</p></div><button class="button button-small button-primary" id="loan-add" type="button">+ Add loan or debt</button></div>
+            <p class="loan-budget-note">Monthly required payments are included in expenses. Recorded payments count in that month in place of the scheduled amount, with any remaining scheduled amount retained. Don't enter the same loan payment again as a separate expense.</p>
+            <div class="loan-metrics">
+              <article><small>Total outstanding debt</small><strong id="loan-total-outstanding">$0.00</strong></article><article><small>Monthly debt obligations</small><strong id="loan-monthly-obligations">$0.00</strong></article><article><small>Monthly income</small><strong id="loan-monthly-income">$0.00</strong></article><article><small>Monthly expenses</small><strong id="loan-monthly-expenses">$0.00</strong></article><article><small>Remaining disposable income</small><strong id="loan-disposable">$0.00</strong></article><article><small>Debt-to-income ratio</small><strong id="loan-dti">0.0%</strong></article><article><small>Income allocated to debt</small><strong id="loan-income-allocation">0.0%</strong></article><article><small>Interest paid to date</small><strong id="loan-interest-total">$0.00</strong></article>
+            </div>
+            <div class="loan-chart-panel"><h3>Debt breakdown</h3><div class="loan-chart-wrap"><canvas id="loan-breakdown-canvas" aria-label="Debt balance by category" role="img"></canvas></div></div>
+            <div id="loan-cards" class="loan-cards"></div>
+            <div class="loan-history"><h3>Payment history</h3><div class="table-wrap"><table><thead><tr><th>Loan</th><th>Date</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Notes</th></tr></thead><tbody id="loan-payment-history"></tbody></table></div></div>
+          </section>
+          <section class="panel assistant-panel">
+            <div class="assistant-head">
+              <div class="assistant-badge">
+                ✦
+              </div>
+              <div>
+                <div class="assistant-kicker">
+                  BUDGETWISE MONEY GUIDE
+                  <span>
+                    RULES-BASED DEMO
+                  </span>
+                </div>
+                <h2>
+                  A little guidance, tailored to you.
+                </h2>
+                <p>
+                  Simple suggestions based on the numbers you enter. For learning and planning only.
+                </p>
+              </div>
+              <button class="refresh-button" id="refresh-tips" title="Refresh suggestions">
+                ↻
+              </button>
+            </div>
+            <div class="recommendations" id="recommendations">
+            </div>
+            <div class="assistant-foot">
+              <span>
+                Made for your money journey
+              </span>
+              <span>
+                Educational guidance · Not financial advice
+              </span>
+            </div>
+          </section>
+          <footer class="page-footer">
+            <span>Copyright 2026 BudgetWise</span>
+            <div class="footer-data-settings" aria-label="Financial data settings">
+              <span>Data settings</span>
+              <button class="footer-reset" id="clear-financial-data" type="button">Clear financial data</button>
+            </div>
+            <span>Built for brighter money days</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <dialog id="entry-dialog" class="form-dialog">
+      <form method="dialog" id="entry-form">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-kicker" id="entry-kicker">
+              ADD TO YOUR PLAN
+            </span>
+            <h2 id="entry-title">
+              Add transaction
+            </h2>
+          </div>
+          <button type="button" class="close-dialog" data-dialog-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label>
+            Description
+            <input name="name" required maxlength="60" placeholder="e.g. Campus bookstore">
+          </label>
+          <label>
+            Type
+            <select name="type" id="entry-type">
+              <option value="expense">
+                Expense
+              </option>
+              <option value="income">
+                Income
+              </option>
+            </select>
+          </label>
+          <label>
+            Amount ($)
+            <input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+          </label>
+          <label>
+            Category
+            <select name="category" id="entry-category">
+            </select>
+          </label>
+          <label>
+            Date
+            <input name="date" type="date" required>
+          </label>
+          <label class="income-frequency" hidden>
+            Frequency
+            <select name="frequency">
+              <option value="weekly">
+                Weekly
+              </option>
+              <option value="biweekly">
+                Biweekly
+              </option>
+              <option value="semimonthly">
+                Semimonthly
+              </option>
+              <option value="monthly">
+                Monthly
+              </option>
+            </select>
+          </label>
+          <label class="expense-kind">
+            Expense type
+            <select name="kind">
+              <option value="variable">
+                Variable
+              </option>
+              <option value="fixed">
+                Fixed
+              </option>
+            </select>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-secondary" data-dialog-close>
+            Cancel
+          </button>
+          <button type="submit" class="button button-primary" id="entry-submit">
+            Save transaction
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="debt-dialog" class="form-dialog">
+      <form method="dialog" id="debt-form">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-kicker">
+              PAYOFF PLAN
+            </span>
+            <h2>
+              Add a debt
+            </h2>
+          </div>
+          <button type="button" class="close-dialog" data-dialog-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="form-grid loan-form-grid">
+          <label>Loan name<input name="name" required maxlength="50" placeholder="e.g. Federal student loan"></label>
+          <label>Category<select name="category"><option>Student Loan - Federal</option><option>Student Loan - Private</option><option>Personal Loan</option><option>Auto Loan</option><option>Mortgage</option><option>Credit Card</option><option>Medical Debt</option><option>Business Loan</option><option>Other</option></select></label>
+          <label>Original amount ($)<input name="originalAmount" type="number" min="0.01" step="0.01" required></label>
+          <label>Current balance ($)<input name="balance" type="number" min="0" step="0.01" required></label>
+          <label>Annual interest rate / APR (%)<input name="rate" type="number" min="0" step="0.01" required></label>
+          <label>Required monthly payment ($)<input name="requiredPayment" type="number" min="0" step="0.01" required></label>
+          <label>Minimum payment ($)<input name="minimum" type="number" min="0" step="0.01" required></label>
+          <label>Payment due date<input name="dueDate" type="date"></label>
+          <label>Loan term<input name="term" type="number" min="0" step="1" placeholder="Optional"></label>
+          <label>Term unit<select name="termUnit"><option value="months">Months</option><option value="years">Years</option></select></label>
+          <label>Loan start date<input name="startDate" type="date"></label>
+          <label>Lender / institution<input name="lender" maxlength="60" placeholder="Optional"></label>
+          <label class="loan-notes-field">Notes<textarea name="notes" rows="2" maxlength="250" placeholder="Optional details"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-secondary" data-dialog-close>
+            Cancel
+          </button>
+          <button type="submit" class="button button-primary">
+            Add account
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="payment-dialog" class="form-dialog">
+      <form method="dialog" id="payment-form">
+        <div class="dialog-head"><div><span class="dialog-kicker">PAYMENT HISTORY</span><h2>Record loan payment</h2><p id="payment-loan-name"></p></div><button type="button" class="close-dialog" data-dialog-close aria-label="Close">×</button></div>
+        <div class="form-grid"><label>Payment amount ($)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Payment date<input name="date" type="date" required></label><label>Interest paid ($)<input name="interestPaid" type="number" min="0" step="0.01" placeholder="Leave blank to estimate"></label><label>Notes<input name="notes" maxlength="120" placeholder="Optional"></label></div>
+        <p class="loan-budget-note">When interest is blank, the app estimates it from APR and days since the last payment (or 30 days). Estimates are labeled; enter lender-provided interest for actual figures.</p>
+        <div class="dialog-actions"><button type="button" class="button button-secondary" data-dialog-close>Cancel</button><button type="submit" class="button button-primary">Record payment</button></div>
+      </form>
+    </dialog>
+    <dialog id="goal-dialog" class="form-dialog">
+      <form method="dialog" id="goal-form">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-kicker">
+              FUTURE YOU SAYS THANKS
+            </span>
+            <h2>
+              Create a savings goal
+            </h2>
+          </div>
+          <button type="button" class="close-dialog" data-dialog-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label>
+            Goal name
+            <input name="name" required maxlength="50" placeholder="e.g. Spring break trip">
+          </label>
+          <label>
+            Target amount ($)
+            <input name="target" type="number" min="0.01" step="0.01" required placeholder="0.00">
+          </label>
+          <label>
+            Already saved ($)
+            <input name="current" type="number" min="0" step="0.01" value="0" required>
+          </label>
+          <label>
+            Target date
+            <input name="date" type="date" required>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-secondary" data-dialog-close>
+            Cancel
+          </button>
+          <button type="submit" class="button button-primary">
+            Create goal
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="profile-dialog" class="form-dialog">
+      <form method="dialog" id="profile-form">
+        <div class="dialog-head">
+          <div>
+            <span class="dialog-kicker">PROFILE SETTINGS</span>
+            <h2>Profile settings</h2>
+          </div>
+          <button type="button" class="close-dialog" data-dialog-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="form-grid profile-form-grid">
+          <label>
+            Username
+            <input name="displayName" type="text" required minlength="1" maxlength="30" autocomplete="name" placeholder="e.g. Cameron">
+          </label>
+          <label>
+            Current situation
+            <select name="occupation" id="profile-occupation" required>
+              <option>Student</option>
+              <option>Working Professional</option>
+              <option>Part-Time Employee</option>
+              <option>Self-Employed</option>
+              <option>Unemployed / Looking for Work</option>
+              <option>Retired</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label id="other-occupation-field" hidden>
+            Describe your situation
+            <input name="otherDescription" id="other-occupation-description" type="text" maxlength="60" placeholder="Enter your situation">
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-secondary" data-dialog-close>
+            Cancel
+          </button>
+          <button type="submit" class="button button-primary">
+            Save Profile
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+    <script src="js/calculations.js">
+    </script>
+    <script src="js/ai.js">
+    </script>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>

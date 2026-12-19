@@ -1,0 +1,36 @@
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+.fleet/
+
+# Secrets and local configuration (keep real credentials out of Git)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Local data and temporary test artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.tmp
+*.bak
+test-data/
+personal-data/
+playwright-report/
+test-results/
+
+# Local development output
+node_modules/
+dist/
+coverage/
