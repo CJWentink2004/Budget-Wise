@@ -325,6 +325,15 @@
     renderRecommendations();
   }
 
+  // Chart.js is an optional enhancement on the initial render. If its async
+  // request finishes later, fill in the charts without re-rendering the page.
+  window.addEventListener('budgetwise:chart-ready', () => {
+    if (!window.Chart) return;
+    renderSpendingChart(getMonthlyExpensesTotal());
+    renderCashflowChart();
+    renderDebtBreakdownChart();
+  });
+
   function renderBudget(income, expenses, balance) {
     const spendingPercent = income > 0 ? Math.round((expenses / income) * 100) : 0;
     const progress = query('#budget-progress');
