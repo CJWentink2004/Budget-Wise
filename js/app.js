@@ -274,6 +274,11 @@
   }
 
   function renderDashboard() {
+    if (document.body.dataset.page === 'savings') {
+      renderSavingsPage();
+      return;
+    }
+
     const displayName = state.profile.displayName;
     const profileSituation = state.profile.occupation === 'Other'
       ? state.profile.otherDescription || 'Other'
@@ -325,10 +330,24 @@
     renderRecommendations();
   }
 
+  function renderSavingsPage() {
+    const displayName = state.profile.displayName;
+    query('#profile-name').textContent = displayName;
+    query('#profile-situation').textContent = state.profile.occupation === 'Other'
+      ? state.profile.otherDescription || 'Other'
+      : state.profile.occupation;
+    query('#profile-avatar').textContent = displayName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
+    renderSavingsGoals();
+  }
+
   // Chart.js is an optional enhancement on the initial render. If its async
   // request finishes later, fill in the charts without re-rendering the page.
   window.addEventListener('budgetwise:chart-ready', () => {
-    if (!window.Chart) return;
+    if (document.body.dataset.page === 'savings' || !window.Chart) return;
     renderSpendingChart(getMonthlyExpensesTotal());
     renderCashflowChart();
     renderDebtBreakdownChart();
@@ -1046,6 +1065,22 @@
   }
 
   function registerEventHandlers() {
+    if (document.body.dataset.page === 'savings') {
+      queryAll('#goal-dialog [data-dialog-close], #profile-dialog [data-dialog-close]').forEach((button) => {
+        button.addEventListener('click', closeDialogFromButton);
+      });
+      query('#add-goal').addEventListener('click', () => openGoalDialog());
+      query('#empty-goal').addEventListener('click', () => query('#add-goal').click());
+      query('#goal-form').addEventListener('submit', handleGoalSubmit);
+      query('#goals-list').addEventListener('click', handleGoalListClick);
+      query('#edit-profile').addEventListener('click', openProfileDialog);
+      query('#profile-form').addEventListener('submit', handleProfileSubmit);
+      query('#profile-occupation').addEventListener('change', updateOtherOccupationField);
+      query('#clear-financial-data').addEventListener('click', clearFinancialData);
+      registerNavigationHandlers();
+      return;
+    }
+
     queryAll('[data-dialog-close]').forEach((button) => {
       button.addEventListener('click', closeDialogFromButton);
     });
@@ -1089,6 +1124,10 @@
       showToast('Your guidance is up to date.');
     });
 
+    registerNavigationHandlers();
+  }
+
+  function registerNavigationHandlers() {
     const mobileMenu = query('.mobile-menu');
     mobileMenu.addEventListener('click', () => {
       const isOpen = query('.sidebar').classList.toggle('mobile-open');
@@ -1116,7 +1155,7 @@
     query('#today-label').textContent = today.toLocaleDateString('en-US', {
       weekday: 'short', month: 'short', day: 'numeric'
     });
-    populateExpenseCategories();
+    if (document.body.dataset.page !== 'savings') populateExpenseCategories();
     registerEventHandlers();
     renderDashboard();
   }
